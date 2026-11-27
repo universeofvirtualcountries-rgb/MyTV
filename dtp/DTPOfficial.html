@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drop the Phone -- Official Hub</title>
+    <meta name="theme-color" content="#000000">
+
+    <title>Drop the Phone — Official Hub</title>
+
+    <meta
+        name="description"
+        content="Drop the Phone — спортивная физическая аркада и орбитальный высотомер бросков. Скачать приложение, следить за новостями и присоединиться к сообществу."
+    >
+
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@700;800&display=swap');
 
@@ -11,12 +19,19 @@
             --bg: #000000;
             --text: #ffffff;
             --accent: #ff2d55;
-            --sub-metal: #8e8e93;
+            --sub-metal: #a0a0a8;
+
             --border-line: 1px solid rgba(255, 255, 255, 0.08);
-            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-bg: rgba(255, 255, 255, 0.035);
             --glass-border: rgba(255, 255, 255, 0.1);
-            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            --iron-gradient: linear-gradient(180deg, #ffffff 0%, #aeaeae 50%, #3a3a3c 100%);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+
+            --iron-gradient: linear-gradient(
+                180deg,
+                #ffffff 0%,
+                #aeaeae 50%,
+                #3a3a3c 100%
+            );
         }
 
         * {
@@ -31,140 +46,214 @@
         }
 
         body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: 'Space Grotesk', -apple-system, sans-serif;
+            min-height: 100vh;
             overflow-x: hidden;
             position: relative;
-            min-height: 100vh;
+
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 5px;
         }
 
         /* === КОСМИЧЕСКИЙ ФОН === */
+
         .space-bg {
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
+            inset: 0;
             z-index: -2;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(255, 45, 85, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 80% 70%, rgba(100, 100, 255, 0.05) 0%, transparent 40%),
-                #000000;
             overflow: hidden;
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    circle at 20% 30%,
+                    rgba(255, 45, 85, 0.08) 0%,
+                    transparent 40%
+                ),
+                radial-gradient(
+                    circle at 80% 70%,
+                    rgba(100, 100, 255, 0.05) 0%,
+                    transparent 40%
+                ),
+                #000;
         }
 
         .stars {
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: 
-                radial-gradient(1px 1px at 10% 20%, #ffffff 100%, transparent),
-                radial-gradient(1px 1px at 40% 50%, #ffffff 100%, transparent),
-                radial-gradient(1px 1px at 70% 30%, #ffffff 100%, transparent),
-                radial-gradient(2px 2px at 90% 80%, #ffffff 100%, transparent),
-                radial-gradient(1px 1px at 15% 70%, #ffffff 100%, transparent);
-            background-size: 200px 200px, 300px 300px, 400px 400px, 500px 500px, 600px 600px;
+            inset: 0;
+
+            background-image:
+                radial-gradient(1px 1px at 10% 20%, #fff 100%, transparent),
+                radial-gradient(1px 1px at 40% 50%, #fff 100%, transparent),
+                radial-gradient(1px 1px at 70% 30%, #fff 100%, transparent),
+                radial-gradient(2px 2px at 90% 80%, #fff 100%, transparent),
+                radial-gradient(1px 1px at 15% 70%, #fff 100%, transparent);
+
+            background-size:
+                200px 200px,
+                300px 300px,
+                400px 400px,
+                500px 500px,
+                600px 600px;
+
             opacity: 0.6;
             animation: twinkle 5s infinite alternate;
         }
 
         @keyframes twinkle {
-            0% { opacity: 0.4; }
-            100% { opacity: 0.8; }
+            from { opacity: 0.4; }
+            to { opacity: 0.8; }
         }
 
         .scroll-progress {
             position: fixed;
-            top: 0; left: 0; width: 0%; height: 3px;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+
+            width: 0;
+            height: 3px;
+
             background: var(--accent);
             box-shadow: 0 0 12px var(--accent);
-            z-index: 9999;
         }
 
         .screen-layout {
+            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 30px;
         }
 
-        @media (max-width: 768px) {
-            .screen-layout { padding: 0 20px; }
-        }
+        /* === НАВИГАЦИЯ === */
 
         nav {
-            padding: 40px 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
+
+            padding: 40px 0;
             border-bottom: var(--border-line);
         }
 
         .clean-logo {
-            font-family: 'Syne', sans-serif;
-            font-weight: 800;
-            font-size: 1.6rem;
-            letter-spacing: -0.06em;
-            text-transform: uppercase;
             display: flex;
             align-items: center;
             gap: 10px;
+
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.06em;
+            text-transform: uppercase;
+            white-space: nowrap;
         }
 
         .clean-logo span {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 300;
-            font-size: 0.85rem;
-            letter-spacing: 0.1em;
-            color: var(--sub-metal);
-            border-left: 1px solid var(--sub-metal);
             padding-left: 10px;
+            border-left: 1px solid var(--sub-metal);
+
+            color: var(--sub-metal);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
         }
+
+        .nav-label {
+            color: var(--sub-metal);
+            font-family: monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-align: right;
+        }
+
+        /* === ГЛАВНЫЙ ЭКРАН === */
 
         .hero-block {
             min-height: 55vh;
+
             display: flex;
             flex-direction: column;
             justify-content: center;
+
             padding: 60px 0;
             text-align: center;
         }
 
         .laser-text {
+            margin-bottom: 20px;
+
             font-family: 'Syne', sans-serif;
             font-size: clamp(3rem, 9vw, 7.5rem);
             font-weight: 800;
             line-height: 0.85;
             letter-spacing: -0.05em;
             text-transform: uppercase;
+
+            color: #fff;
             background: var(--iron-gradient);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 20px;
+
             opacity: 0;
             transform: translateY(30px);
             filter: blur(10px);
+
             animation: laserBurn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             animation-delay: 0.2s;
         }
 
         @keyframes laserBurn {
-            0% { opacity: 0; transform: translateY(30px); filter: blur(10px) brightness(1); }
-            50% { filter: blur(2px) brightness(2); }
-            100% { opacity: 1; transform: translateY(0); filter: blur(0) brightness(1); }
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+                filter: blur(10px) brightness(1);
+            }
+
+            50% {
+                filter: blur(2px) brightness(2);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0) brightness(1);
+            }
         }
 
         .hero-desc {
+            max-width: 800px;
+            margin: 0 auto;
+
+            color: var(--sub-metal);
             font-size: clamp(1rem, 1.8vw, 1.3rem);
             font-weight: 300;
             line-height: 1.5;
-            color: var(--sub-metal);
-            max-width: 800px;
-            margin: 0 auto;
+
             opacity: 0;
             transform: translateY(20px);
+
             animation: fadeInDesc 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             animation-delay: 0.6s;
         }
 
         @keyframes fadeInDesc {
-            to { opacity: 1; transform: translateY(0); }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .tech-specs {
@@ -172,63 +261,87 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 15px;
+
             margin-top: 30px;
+
             opacity: 0;
             animation: fadeInDesc 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             animation-delay: 0.8s;
         }
 
         .spec-item {
-            font-family: monospace;
-            font-size: 0.75rem;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
             padding: 6px 12px;
             border: 1px solid rgba(255, 45, 85, 0.2);
             border-radius: 4px;
+
             background: rgba(255, 45, 85, 0.05);
+            color: var(--accent);
+
+            font-family: monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
         }
 
-        /* === СТЕКЛЯННЫЕ КНОПКИ === */
+        /* === СТЕКЛЯННЫЕ КАРТОЧКИ === */
+
         .glass-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
-            padding: 20px 0 40px 0;
+
+            padding: 20px 0 40px;
         }
 
         .glass-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+
+            min-height: 190px;
             padding: 30px 24px;
+
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            text-decoration: none;
-            color: var(--text);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            overflow: hidden;
+
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+
+            background: var(--glass-bg);
             box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            color: var(--text);
             text-align: center;
+            text-decoration: none;
+
+            transition:
+                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.4s,
+                background 0.4s,
+                box-shadow 0.4s;
         }
 
         .glass-card::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+            inset: 0;
+            pointer-events: none;
+
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.1) 0%,
+                transparent 50%
+            );
+
             opacity: 0;
             transition: opacity 0.4s;
         }
 
         .glass-card:hover {
-            transform: translateY(-5px) scale(1.02);
+            transform: translateY(-5px);
             border-color: rgba(255, 255, 255, 0.3);
             background: rgba(255, 255, 255, 0.06);
         }
@@ -241,93 +354,183 @@
             width: 48px;
             height: 48px;
             margin-bottom: 15px;
-            fill: currentColor;
+
             color: var(--text);
             opacity: 0.8;
-            transition: all 0.3s;
+
+            transition:
+                color 0.3s,
+                opacity 0.3s,
+                transform 0.3s;
         }
 
         .glass-card:hover .glass-icon {
+            color: var(--card-accent, var(--accent));
             opacity: 1;
-            color: var(--accent);
             transform: scale(1.1);
         }
 
         .glass-card h3 {
+            margin-bottom: 7px;
+
             font-family: 'Syne', sans-serif;
             font-size: 1.2rem;
-            text-transform: uppercase;
             letter-spacing: 0.02em;
-            margin-bottom: 6px;
+            text-transform: uppercase;
         }
 
         .glass-card p {
-            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 7px;
+
             color: var(--sub-metal);
+            font-size: 0.85rem;
             line-height: 1.4;
         }
 
-        /* Цветовые акценты для кнопок */
-        .glass-card.ru { border-color: rgba(0, 122, 255, 0.3); }
-        .glass-card.ru:hover { border-color: rgba(0, 122, 255, 0.8); box-shadow: 0 0 30px rgba(0, 122, 255, 0.15); }
+        /* Маленькие логотипы рядом с описаниями */
 
-        .glass-card.tg { border-color: rgba(0, 136, 204, 0.3); }
-        .glass-card.tg:hover { border-color: rgba(0, 136, 204, 0.8); box-shadow: 0 0 30px rgba(0, 136, 204, 0.15); }
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
 
-        .glass-card.tt { border-color: rgba(255, 45, 85, 0.3); }
-        .glass-card.tt:hover { border-color: rgba(255, 45, 85, 0.8); box-shadow: 0 0 30px rgba(255, 45, 85, 0.15); }
+            width: 18px;
+            height: 18px;
+            overflow: hidden;
 
-        .glass-card.apk { border-color: rgba(52, 199, 89, 0.3); }
-        .glass-card.apk:hover { border-color: rgba(52, 199, 89, 0.8); box-shadow: 0 0 30px rgba(52, 199, 89, 0.15); }
-        
-        .glass-card.tb { border-color: rgba(255, 165, 0, 0.3); }
-        .glass-card.tb:hover { border-color: rgba(255, 165, 0, 0.8); box-shadow: 0 0 30px rgba(255, 165, 0, 0.15); }
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
 
-        .glass-card.bridge { border-color: rgba(138, 43, 226, 0.3); }
-        .glass-card.bridge:hover { border-color: rgba(138, 43, 226, 0.8); box-shadow: 0 0 30px rgba(138, 43, 226, 0.15); }
+            font-size: 11px;
+            line-height: 1;
+        }
 
-        /* === БАННЕР ОБНОВЛЕНИЙ (ПОД КНОПКАМИ) === */
+        .brand-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Цветовые акценты */
+
+        .glass-card.ru {
+            --card-accent: #007aff;
+            border-color: rgba(0, 122, 255, 0.3);
+        }
+
+        .glass-card.ru:hover {
+            border-color: rgba(0, 122, 255, 0.8);
+            box-shadow: 0 0 30px rgba(0, 122, 255, 0.15);
+        }
+
+        .glass-card.tb {
+            --card-accent: #ffa500;
+            border-color: rgba(255, 165, 0, 0.3);
+        }
+
+        .glass-card.tb:hover {
+            border-color: rgba(255, 165, 0, 0.8);
+            box-shadow: 0 0 30px rgba(255, 165, 0, 0.15);
+        }
+
+        .glass-card.tg {
+            --card-accent: #0088cc;
+            border-color: rgba(0, 136, 204, 0.3);
+        }
+
+        .glass-card.tg:hover {
+            border-color: rgba(0, 136, 204, 0.8);
+            box-shadow: 0 0 30px rgba(0, 136, 204, 0.15);
+        }
+
+        .glass-card.tt {
+            --card-accent: #ff2d55;
+            border-color: rgba(255, 45, 85, 0.3);
+        }
+
+        .glass-card.tt:hover {
+            border-color: rgba(255, 45, 85, 0.8);
+            box-shadow: 0 0 30px rgba(255, 45, 85, 0.15);
+        }
+
+        .glass-card.apk {
+            --card-accent: #34c759;
+            border-color: rgba(52, 199, 89, 0.3);
+        }
+
+        .glass-card.apk:hover {
+            border-color: rgba(52, 199, 89, 0.8);
+            box-shadow: 0 0 30px rgba(52, 199, 89, 0.15);
+        }
+
+        .glass-card.bridge {
+            --card-accent: #a855f7;
+            border-color: rgba(138, 43, 226, 0.3);
+        }
+
+        .glass-card.bridge:hover {
+            border-color: rgba(138, 43, 226, 0.8);
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.15);
+        }
+
+        /* === БАННЕР ОБНОВЛЕНИЙ === */
+
         .update-banner-wrapper {
-            margin-bottom: 60px;
             display: flex;
             justify-content: center;
+            margin-bottom: 60px;
         }
 
         .update-banner {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
+
+            padding: 8px 16px;
+            border: 1px solid rgba(0, 136, 204, 0.15);
+            border-radius: 100px;
+
             background: rgba(0, 136, 204, 0.03);
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(0, 136, 204, 0.15);
-            padding: 8px 16px;
-            border-radius: 100px;
-            text-decoration: none;
+
             color: var(--sub-metal);
-            font-family: 'Space Grotesk', sans-serif;
             font-size: 0.8rem;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            text-decoration: none;
+
+            transition:
+                background 0.4s,
+                border-color 0.4s,
+                color 0.4s,
+                transform 0.4s,
+                box-shadow 0.4s;
         }
 
         .update-banner:hover {
-            background: rgba(0, 136, 204, 0.1);
-            border-color: rgba(0, 136, 204, 0.4);
-            color: var(--text);
             transform: translateY(-2px);
+            border-color: rgba(0, 136, 204, 0.4);
+            background: rgba(0, 136, 204, 0.1);
             box-shadow: 0 10px 25px rgba(0, 136, 204, 0.1);
+            color: var(--text);
         }
 
         .banner-icon {
             width: 16px;
             height: 16px;
-            color: #0088cc;
             flex-shrink: 0;
+            color: #0088cc;
         }
 
         .banner-arrow {
-            font-family: monospace;
             color: #0088cc;
+            font-family: monospace;
             font-weight: bold;
             transition: transform 0.3s;
         }
@@ -336,58 +539,61 @@
             transform: translateX(3px);
         }
 
-        @media (max-width: 600px) {
-            .update-banner {
-                font-size: 0.75rem;
-                padding: 6px 12px;
-            }
-        }
-
         /* === FOOTER === */
+
         footer {
+            margin-top: 20px;
             padding: 60px 0;
             border-top: var(--border-line);
             text-align: center;
-            margin-top: 20px;
         }
 
         .footer-title {
+            margin-bottom: 15px;
+
             font-family: 'Syne', sans-serif;
             font-size: clamp(1.5rem, 4vw, 3rem);
             font-weight: 800;
             line-height: 1;
             letter-spacing: -0.05em;
             text-transform: uppercase;
+
+            color: #fff;
             background: var(--iron-gradient);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 15px;
         }
 
         .footer-desc {
-            font-size: 0.95rem;
-            color: var(--sub-metal);
-            line-height: 1.5;
             max-width: 600px;
             margin: 0 auto;
+
+            color: var(--sub-metal);
+            font-size: 0.95rem;
+            line-height: 1.5;
         }
 
         .footer-contact {
-            margin-top: 25px;
-            font-family: monospace;
-            font-size: 0.9rem;
-            color: var(--sub-metal);
             display: flex;
             justify-content: center;
             align-items: center;
+            flex-wrap: wrap;
             gap: 8px;
+
+            margin-top: 25px;
+
+            color: var(--sub-metal);
+            font-family: monospace;
+            font-size: 0.9rem;
         }
 
         .email-link {
+            border-bottom: 1px solid var(--sub-metal);
             color: var(--text);
             text-decoration: none;
-            border-bottom: 1px solid var(--sub-metal);
-            transition: all 0.3s;
+            overflow-wrap: anywhere;
+            transition: color 0.3s, border-color 0.3s;
         }
 
         .email-link:hover {
@@ -396,163 +602,423 @@
         }
 
         .footer-meta {
-            margin-top: 40px;
-            font-family: monospace;
-            color: var(--sub-metal);
-            font-size: 0.8rem;
             display: flex;
             justify-content: space-between;
-            border-top: var(--border-line);
-            padding-top: 20px;
             flex-wrap: wrap;
             gap: 10px;
+
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: var(--border-line);
+
+            color: var(--sub-metal);
+            font-family: monospace;
+            font-size: 0.8rem;
         }
 
-        @media (max-width: 768px) {
-            .glass-grid { grid-template-columns: 1fr; }
-            .footer-meta { flex-direction: column; align-items: center; gap: 5px; }
-        }
+        /* Анимация включается только при работающем JavaScript */
 
-        .section-reveal {
+        .js .section-reveal {
             opacity: 0;
             transform: translateY(30px);
             filter: blur(5px);
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+
+            transition:
+                opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .section-reveal.revealed {
+        .js .section-reveal.revealed {
             opacity: 1;
             transform: translateY(0);
             filter: blur(0);
         }
+
+        @media (max-width: 768px) {
+            .screen-layout {
+                padding: 0 20px;
+            }
+
+            .glass-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .footer-meta {
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            nav {
+                padding: 28px 0;
+            }
+
+            .clean-logo {
+                font-size: 1.35rem;
+            }
+
+            .clean-logo span {
+                font-size: 0.72rem;
+            }
+
+            .nav-label {
+                font-size: 0.65rem;
+            }
+
+            .hero-block {
+                min-height: 50vh;
+                padding: 60px 0 45px;
+            }
+
+            .glass-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .glass-card {
+                min-height: 165px;
+                padding: 24px;
+            }
+
+            .update-banner {
+                padding: 8px 12px;
+                font-size: 0.75rem;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .laser-text,
+            .hero-desc,
+            .tech-specs,
+            .js .section-reveal {
+                opacity: 1;
+                transform: none;
+                filter: none;
+            }
+        }
     </style>
 </head>
+
 <body>
 
-<div class="space-bg">
-    <div class="stars"></div>
-</div>
-
-<div class="scroll-progress" id="progressBar"></div>
-
-<div class="screen-layout">
-    
-    <nav>
-        <div class="clean-logo">
-            Drop <span>The Phone</span>
-        </div>
-        <span style="font-family: monospace; color: var(--sub-metal); font-size: 0.75rem; letter-spacing: 0.1em;">OFFICIAL HUB // 2026</span>
-    </nav>
-
-    <div class="hero-block">
-        <h1 class="laser-text">DROP<br>THE PHONE</h1>
-        <div class="hero-desc">
-            Спортивная физическая аркада и орбитальный высотомер бросков. Точный расчёт баллистики полёта, перегрузок G-force и вращения смартфона в невесомости по датчикам акселерометра и гироскопа.
-        </div>
-        <div class="tech-specs">
-            <span class="spec-item">ACCELEROMETER</span>
-            <span class="spec-item">GYROSCOPE</span>
-            <span class="spec-item">BLACK BOX TELEMETRY</span>
-            <span class="spec-item">TOP-15 GLOBAL</span>
-        </div>
+    <div class="space-bg" aria-hidden="true">
+        <div class="stars"></div>
     </div>
 
-    <div class="glass-grid section-reveal">
-        
-        <!-- RuStore -->
-        <a href="https://www.rustore.ru/catalog/app/com.dropthephone.app" target="_blank" class="glass-card ru">
-            <svg class="glass-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><line x1="9" y1="10" x2="15" y2="10"></line></svg>
-            <h3>RuStore</h3>
-            <p>Скачать в официальном магазине</p>
-        </a>
+    <div class="scroll-progress" id="progressBar" aria-hidden="true"></div>
 
-        <!-- Trashbox -->
-        <a href="https://trashbox.ru/topics/224565/drop-the-phone-5.7" target="_blank" class="glass-card tb">
-            <svg class="glass-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-            <h3>Trashbox</h3>
-            <p>Статья и обсуждение v5.7</p>
-        </a>
+    <div class="screen-layout">
 
-        <!-- Telegram -->
-        <a href="https://t.me/dropthephone" target="_blank" class="glass-card tg">
-            <svg class="glass-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-            <h3>Telegram</h3>
-            <p>Новости и общение</p>
-        </a>
+        <nav aria-label="Название сайта">
+            <div class="clean-logo">
+                Drop <span>The Phone</span>
+            </div>
 
-        <!-- TikTok -->
-        <a href="https://www.tiktok.com/@dropthesmartphone" target="_blank" class="glass-card tt">
-            <svg class="glass-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
-            <h3>TikTok</h3>
-            <p>Видео и челленджи</p>
-        </a>
+            <span class="nav-label">OFFICIAL HUB // 2026</span>
+        </nav>
 
-        <!-- APKPure -->
-        <a href="https://apkpure.com/ru/drop-the-phone/com.dropthephone.app" target="_blank" class="glass-card apk">
-            <svg class="glass-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <h3>APKPure</h3>
-            <p>Альтернативная загрузка</p>
-        </a>        <!-- DTP Bridge -->
-        <a href="https://universeofvirtualcountries-rgb.github.io/MyTV/dtp/download.html" target="_blank" class="glass-card bridge">
-            <svg class="glass-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-            <h3>DTP Bridge</h3>
-            <p>Инвайт-хаб и связь</p>
-        </a>
+        <main>
+            <section class="hero-block">
+                <h1 class="laser-text">DROP<br>THE PHONE</h1>
+
+                <p class="hero-desc">
+                    Спортивная физическая аркада и орбитальный высотомер бросков.
+                    Точный расчёт баллистики полёта, перегрузок G-force и вращения
+                    смартфона в невесомости по датчикам акселерометра и гироскопа.
+                </p>
+
+                <div class="tech-specs">
+                    <span class="spec-item">Accelerometer</span>
+                    <span class="spec-item">Gyroscope</span>
+                    <span class="spec-item">Black Box Telemetry</span>
+                    <span class="spec-item">Top-15 Global</span>
+                </div>
+            </section>
+
+            <section class="glass-grid section-reveal" aria-label="Ссылки проекта">
+
+                <!-- RuStore -->
+                <a
+                    href="https://www.rustore.ru/catalog/app/com.dropthephone.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="glass-card ru"
+                >
+                    <svg class="glass-icon" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        <line x1="9" y1="10" x2="15" y2="10"></line>
+                    </svg>
+
+                    <h3>RuStore</h3>
+
+                    <p>
+                        <span class="brand-logo" aria-hidden="true">
+                            <img
+                                src="https://www.google.com/s2/favicons?domain=rustore.ru&sz=64"
+                                alt=""
+                                onerror="this.replaceWith('✦')"
+                            >
+                        </span>
+                        Скачать в официальном магазине
+                    </p>
+                </a>
+
+                <!-- Trashbox -->
+                <a
+                    href="https://trashbox.ru/topics/224565/drop-the-phone-5.7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="glass-card tb"
+                >
+                    <svg class="glass-icon" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+
+                    <h3>Trashbox</h3>
+
+                    <p>
+                        <span class="brand-logo" aria-hidden="true">
+                            <img
+                                src="https://www.google.com/s2/favicons?domain=trashbox.ru&sz=64"
+                                alt=""
+                                onerror="this.replaceWith('✦')"
+                            >
+                        </span>
+                        Статья и обсуждение v5.7
+                    </p>
+                </a>
+
+                <!-- Telegram -->
+                <a
+                    href="https://t.me/dropthephone"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="glass-card tg"
+                >
+                    <svg class="glass-icon" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+
+                    <h3>Telegram</h3>
+
+                    <p>
+                        <span class="brand-logo" aria-hidden="true">
+                            <img
+                                src="https://www.google.com/s2/favicons?domain=telegram.org&sz=64"
+                                alt=""
+                                onerror="this.replaceWith('✦')"
+                            >
+                        </span>
+                        Новости и общение
+                    </p>
+                </a>
+
+                <!-- TikTok -->
+                <a
+                    href="https://www.tiktok.com/@dropthesmartphone"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="glass-card tt"
+                >
+                    <svg class="glass-icon" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                    </svg>
+
+                    <h3>TikTok</h3>
+
+                    <p>
+                        <span class="brand-logo" aria-hidden="true">
+                            <img
+                                src="https://www.google.com/s2/favicons?domain=tiktok.com&sz=64"
+                                alt=""
+                                onerror="this.replaceWith('✦')"
+                            >
+                        </span>
+                        Видео и челленджи
+                    </p>
+                </a>
+
+                <!-- APKPure -->
+                <a
+                    href="https://apkpure.com/ru/drop-the-phone/com.dropthephone.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="glass-card apk"
+                >
+                    <svg class="glass-icon" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+
+                    <h3>APKPure</h3>
+
+                    <p>
+                        <span class="brand-logo" aria-hidden="true">
+                            <img
+                                src="https://www.google.com/s2/favicons?domain=apkpure.com&sz=64"
+                                alt=""
+                                onerror="this.replaceWith('✦')"
+                            >
+                        </span>
+                        Альтернативная загрузка
+                    </p>
+                </a>
+
+                <!-- DTP Bridge -->
+                <a
+                    href="https://universeofvirtualcountries-rgb.github.io/MyTV/dtp/dtp_invite_bridge.html?v=49"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="glass-card bridge"
+                >
+                    <svg class="glass-icon" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+
+                    <h3>DTP Bridge</h3>
+
+                    <p>
+                        <span class="brand-logo" aria-hidden="true">
+                            <img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHdkwITJFJIs7me0OYP_rf-Luxm9sW81rp1g&s"
+                                alt=""
+                                onerror="this.replaceWith('✦')"
+                            >
+                        </span>
+                        Связь DTP онлайн
+                    </p>
+                </a>
+
+            </section>
+
+            <!-- Новости -->
+            <div class="update-banner-wrapper section-reveal">
+                <a
+                    href="https://t.me/dropthephone"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="update-banner"
+                >
+                    <svg class="banner-icon" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+
+                    <span>Самые свежие обновления и новости всегда в Telegram</span>
+                    <span class="banner-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-title">DROP THE PHONE</div>
+
+            <p class="footer-desc">
+                Измеряй полёт. Ставь рекорды. Не разбей телефон.
+            </p>
+
+            <div class="footer-contact">
+                <span>Support:</span>
+
+                <a href="mailto:dropthesmartphone@gmail.com" class="email-link">
+                    dropthesmartphone@gmail.com
+                </a>
+            </div>
+
+            <div class="footer-meta">
+                <span>© 2026 DROP THE PHONE</span>
+                <span>BUILT FOR DROP THE PHONE // OFFICIAL HUB</span>
+            </div>
+        </footer>
 
     </div>
 
-    <!-- Плашка обновлений, перенесена вниз, под кнопки -->
-    <div class="update-banner-wrapper section-reveal">
-        <a href="https://t.me/dropthephone" target="_blank" class="update-banner">
-            <svg class="banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-            <span>Самые свежие обновления и новости всегда в Telegram</span>
-            <span class="banner-arrow">→</span>
-        </a>
-    </div>
+    <script>
+        const sections = document.querySelectorAll('.section-reveal');
+        const progressBar = document.getElementById('progressBar');
 
-    <footer>
-        <div class="footer-title">DROP THE PHONE</div>
-        <div class="footer-desc">Измеряй полёт. Ставь рекорды. Не разбей телефон.</div>
-        
-        <div class="footer-contact">
-            <span>Support:</span>
-            <a href="mailto:dropthesmartphone@gmail.com" class="email-link">dropthesmartphone@gmail.com</a>
-        </div>
+        // Показываем элементы при прокрутке.
+        if ('IntersectionObserver' in window) {
+            document.documentElement.classList.add('js');
 
-        <div class="footer-meta">
-            <span>© 2026 DROP THE PHONE</span>
-            <span>BUILD FOR DROP THE PHONE // OFFICIAL HUB</span>
-        </div>
-    </footer>
+            const observer = new IntersectionObserver(
+                (entries, currentObserver) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('revealed');
+                            currentObserver.unobserve(entry.target);
+                        }
+                    });
+                },
+                {
+                    threshold: 0.05
+                }
+            );
 
-</div>
+            sections.forEach((section) => observer.observe(section));
+        }
 
-<script>
-    const sections = document.querySelectorAll('.section-reveal');
-    
-    const revealSections = () => {
-        const triggerBottom = window.innerHeight * 0.85;
-        sections.forEach(section => {
-            const sectionTop = section.getBoundingClientRect().top;
-            if(sectionTop < triggerBottom) {
-                section.classList.add('revealed');
-            }
-        });
-    };
+        // Индикатор прокрутки.
+        function updateProgress() {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollableHeight =
+                document.documentElement.scrollHeight -
+                document.documentElement.clientHeight;
 
-    window.onscroll = function() {
-        let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-        let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        let scrolled = (winScroll / height) * 100;
-        const pb = document.getElementById("progressBar");
-        if(pb) pb.style.width = scrolled + "%";
-        
-        revealSections();
-    };
+            const progress = scrollableHeight > 0
+                ? (scrollTop / scrollableHeight) * 100
+                : 0;
 
-    // Запускаем при загрузке
-    revealSections();
-</script>
+            progressBar.style.width = Math.min(100, Math.max(0, progress)) + '%';
+        }
+
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress);
+
+        updateProgress();
+    </script>
 
 </body>
 </html>
